@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jahnvi Chaudhary — Backend SDE · Distributed Systems</title>
+<title>Jahnvi Chaudhary | Java Backend Engineer · Distributed Systems</title>
+<meta name="description" content="Jahnvi Chaudhary — Java backend engineer and MCA student focused on Spring Boot, microservices, distributed systems, Kafka, cloud, and open-source engineering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -201,6 +202,7 @@
       <a href="#work" data-nav>/work</a>
       <a href="#stack" data-nav>/stack</a>
       <a href="#experience" data-nav>/experience</a>
+      <a href="#opensource" data-nav>/open-source</a>
       <a href="#contact" data-nav>/contact</a>
     </div>
     <a class="nav-cta" href="mailto:chaudharyjahnvi89@gmail.com"><span class="dot"></span>Available for interview</a>
@@ -215,8 +217,8 @@
       <span class="tag-pill">Pune, IN</span>
       <span class="tag-pill">MCA · Cloud &amp; Distributed Systems</span>
     </div>
-    <h1>Backend systems that<br>survive <span class="accent">scale.</span></h1>
-    <p class="lede">I'm Jahnvi Chaudhary — a backend engineer building distributed services in Java. I care about the boring parts: p99 latency, race conditions across scaled instances, and what breaks when Redis goes down.</p>
+    <h1>Building reliable<br><span class="accent">backend systems.</span></h1>
+    <p class="lede">I'm Jahnvi Chaudhary, an MCA student and aspiring Software Development Engineer focused on Java backend engineering. I build REST APIs, microservices, event-driven systems, and cloud-native applications — with an emphasis on reliability, testing, and measurable performance.</p>
     <div class="cta-row">
       <a class="btn primary" href="#work">See engineering work</a>
       <a class="btn" href="https://github.com/jahnvichaudhary" target="_blank" rel="noopener">GitHub</a>
@@ -229,9 +231,9 @@
         <div id="jsonBody"></div>
       </div>
       <div class="stat-strip">
-        <div class="stat-cell"><div class="num">14K</div><div class="lbl">req/s peak</div></div>
-        <div class="stat-cell"><div class="num">61ms</div><div class="lbl">p99 latency</div></div>
-        <div class="stat-cell"><div class="num">95%</div><div class="lbl">DB load cut</div></div>
+        <div class="stat-cell"><div class="num">14K</div><div class="lbl">req/s benchmark</div></div>
+        <div class="stat-cell"><div class="num">500+</div><div class="lbl">LeetCode solved</div></div>
+        <div class="stat-cell"><div class="num">5</div><div class="lbl">AWS certifications</div></div>
       </div>
     </div>
   </div>
@@ -245,115 +247,72 @@
     <div class="sec-head reveal">
       <div class="sec-eyebrow">01 · Selected work</div>
       <h2>Engineering, not tutorials.</h2>
-      <p>Each project was chosen for a specific distributed-systems primitive. Metrics are real, tradeoffs are documented, and every repo has next-step scaling notes.</p>
+      <p>Selected projects spanning AI-assisted incident response, test analytics, distributed rate limiting, and concurrent job processing.</p>
     </div>
 
-    <div class="proj-list">
 
+    <div class="proj-list">
       <div class="proj-card reveal">
         <div class="proj-num">Project / 01</div>
         <div class="proj-top">
-          <div>
-            <div class="proj-name">Distributed Rate Limiter</div>
-            <div class="proj-sub">Shared-state rate limiting at scale</div>
-          </div>
-          <a class="proj-link" href="https://github.com/jahnvichaudhary/Distributed-Rate-Limiter" target="_blank" rel="noopener">repo ↗</a>
+          <div><div class="proj-name">SentinelAI</div><div class="proj-sub">AI-assisted incident management platform</div></div>
+          <a class="proj-link" href="https://github.com/jahnvichaudhary/SentinelAI" target="_blank" rel="noopener">repo ↗</a>
         </div>
-        <div class="stack-row">
-          <span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">Redis</span><span class="chip">Lua</span><span class="chip">Docker</span>
-        </div>
-        <div class="proj-metrics">
-          <div class="pm-cell"><div class="k">Throughput</div><div class="v">14K req/s</div><div class="s">2-instance shared</div></div>
-          <div class="pm-cell"><div class="k">p99 latency</div><div class="v">61ms</div><div class="s">single instance</div></div>
-          <div class="pm-cell"><div class="k">Algorithms</div><div class="v">2</div><div class="s">sliding window · token bucket</div></div>
-        </div>
-        <div class="proj-desc">
-          <ul>
-            <li>Atomic Lua scripts inside Redis eliminate race conditions that break app-local ConcurrentHashMap/Bucket4j counters across scaled instances.</li>
-            <li>Benchmarked ~9,400 req/s single-instance and ~14,000 req/s across two instances sharing one Redis node before Redis CPU saturation.</li>
-            <li>Deliberate fail-open availability tradeoff on Redis outage; documented scale-out via Redis Cluster sharding, hierarchical limits, and edge enforcement (Envoy/NGINX).</li>
-          </ul>
-        </div>
+        <div class="stack-row"><span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Spring AI</span><span class="chip">Kafka</span><span class="chip">pgvector</span><span class="chip">Redis</span><span class="chip">Kubernetes</span></div>
+        <div class="proj-desc"><ul>
+          <li>Architected four event-driven modules over Kafka for simulation, anomaly detection, AI investigation, and shared functionality; used an EWMA z-score detector with consecutive-breach rules and Redis alert cooldown.</li>
+          <li>Built an LLM investigation pipeline with Spring AI, including log analysis, topology-aware root-cause identification, and RAG over runbooks and past incidents using pgvector.</li>
+          <li>Generated risk-ranked recovery recommendations and incident reports, with deterministic fallbacks when the LLM is unavailable.</li>
+          <li>Enforced human-approved remediation and added Prometheus/Grafana dashboards, OpenTelemetry tracing, Docker Compose, and Kubernetes deployment.</li>
+        </ul></div>
       </div>
 
       <div class="proj-card reveal">
         <div class="proj-num">Project / 02</div>
         <div class="proj-top">
-          <div>
-            <div class="proj-name">Real-Time Notification Service</div>
-            <div class="proj-sub">Event-driven push architecture</div>
-          </div>
-          <a class="proj-link" href="https://github.com/jahnvichaudhary/NotificationService-using-Kafka" target="_blank" rel="noopener">repo ↗</a>
+          <div><div class="proj-name">QualityHub</div><div class="proj-sub">Test management, quality analytics, and defect automation</div></div>
+          <a class="proj-link" href="https://github.com/jahnvichaudhary/QualityHub" target="_blank" rel="noopener">repo ↗</a>
         </div>
-        <div class="stack-row">
-          <span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">Kafka (KRaft)</span><span class="chip">WebSocket</span><span class="chip">Docker</span>
-        </div>
-        <div class="proj-metrics">
-          <div class="pm-cell"><div class="k">Transport</div><div class="v">WebSocket</div><div class="s">replaces polling</div></div>
-          <div class="pm-cell"><div class="k">Broker</div><div class="v">KRaft</div><div class="s">no ZooKeeper</div></div>
-          <div class="pm-cell"><div class="k">Fan-out</div><div class="v">Targeted</div><div class="s">topic-to-session</div></div>
-        </div>
-        <div class="proj-desc">
-          <ul>
-            <li>Event-driven gateway consumes Kafka topics and pushes real-time updates to browser clients over WebSocket — replaces latency- and DB-load-heavy polling.</li>
-            <li>Server-side topic-to-session subscription registry so clients receive only subscribed events — avoids bandwidth cost and data-leakage of full broadcast fan-out.</li>
-            <li>Designed horizontal scale-out path: Redis-backed shared subscription state, sticky sessions, schema registry, dead-letter topics.</li>
-          </ul>
-        </div>
+        <div class="stack-row"><span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Spring Security</span><span class="chip">JWT</span><span class="chip">JPA</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span></div>
+        <div class="proj-desc"><ul>
+          <li>Developed a full-stack test-management platform with JWT-secured REST APIs, role-based access control, JPA/PostgreSQL persistence, and a dashboard for pass rates, defect severity, and failing tests.</li>
+          <li>Implemented automatic defect filing for failed test results, deriving severity from test priority and preventing duplicate open defects.</li>
+          <li>Authored a 17-test JUnit 5/MockMvc suite covering authentication, RBAC, validation, error handling, and the end-to-end run-to-defect-to-stats workflow.</li>
+          <li>Added JaCoCo coverage, Docker Compose containerization, and GitHub Actions build/test automation.</li>
+        </ul></div>
       </div>
 
       <div class="proj-card reveal">
         <div class="proj-num">Project / 03</div>
         <div class="proj-top">
-          <div>
-            <div class="proj-name">Concurrent Task Queue</div>
-            <div class="proj-sub">Custom Java concurrency, no external broker</div>
-          </div>
-          <a class="proj-link" href="https://github.com/jahnvichaudhary/Concurrent-Task-Queue" target="_blank" rel="noopener">repo ↗</a>
+          <div><div class="proj-name">Distributed Rate Limiter</div><div class="proj-sub">Atomic, shared-state rate limiting across instances</div></div>
+          <a class="proj-link" href="https://github.com/jahnvichaudhary/Distributed-Rate-Limiter" target="_blank" rel="noopener">repo ↗</a>
         </div>
-        <div class="stack-row">
-          <span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">MySQL</span><span class="chip">ExecutorService</span><span class="chip">BlockingQueue</span>
-        </div>
+        <div class="stack-row"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Redis</span><span class="chip">Lua</span><span class="chip">JUnit 5</span><span class="chip">Docker</span></div>
         <div class="proj-metrics">
-          <div class="pm-cell"><div class="k">Retry</div><div class="v">Exponential</div><div class="s">500ms → 4s backoff</div></div>
-          <div class="pm-cell"><div class="k">Recovery</div><div class="v">Zero loss</div><div class="s">re-seed from MySQL</div></div>
-          <div class="pm-cell"><div class="k">Extensibility</div><div class="v">@Component</div><div class="s">handler auto-discovery</div></div>
+          <div class="pm-cell"><div class="k">Throughput</div><div class="v">14,000 req/s</div><div class="s">two shared-state instances</div></div>
+          <div class="pm-cell"><div class="k">Single-instance p99</div><div class="v">61ms</div><div class="s">benchmark result</div></div>
+          <div class="pm-cell"><div class="k">Algorithms</div><div class="v">2</div><div class="s">sliding window · token bucket</div></div>
         </div>
-        <div class="proj-desc">
-          <ul>
-            <li>Hand-rolled worker pool (ExecutorService + BlockingQueue) with async execution, status polling, and exponential-backoff retries — right-sized over Kafka/RabbitMQ.</li>
-            <li>Durable job state (MySQL) separated from in-memory execution ordering — crash recovery re-seeds queued/running jobs from DB on restart with zero work loss.</li>
-            <li>Extensible handler-registry pattern via Spring auto-discovery — new job types plug in without touching core dispatch.</li>
-          </ul>
-        </div>
+        <div class="proj-desc"><ul>
+          <li>Implemented sliding-window log and token-bucket algorithms as atomic Lua scripts in Redis, preventing race conditions caused by app-local counters across instances.</li>
+          <li>Benchmarked 9,400 requests/second on one instance and 14,000 requests/second across two instances sharing one Redis node; verified shared-state correctness under concurrent load.</li>
+          <li>Authored a 16-test JUnit 5/Mockito suite covering key construction, script dispatch, and fail-open behavior on Redis errors.</li>
+        </ul></div>
       </div>
 
       <div class="proj-card reveal">
         <div class="proj-num">Project / 04</div>
         <div class="proj-top">
-          <div>
-            <div class="proj-name">URL Shortener</div>
-            <div class="proj-sub">Coordination-free ID generation at scale</div>
-          </div>
-          <a class="proj-link" href="https://github.com/jahnvichaudhary/URLshortner" target="_blank" rel="noopener">repo ↗</a>
+          <div><div class="proj-name">Concurrent Task Queue</div><div class="proj-sub">Concurrent job processing with durable recovery</div></div>
+          <a class="proj-link" href="https://github.com/jahnvichaudhary/Concurrent-Task-Queue" target="_blank" rel="noopener">repo ↗</a>
         </div>
-        <div class="stack-row">
-          <span class="chip">Java 17</span><span class="chip">Spring Boot 3</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Snowflake</span><span class="chip">Base62</span>
-        </div>
-        <div class="proj-metrics">
-          <div class="pm-cell"><div class="k">ID gen</div><div class="v">4M/ms</div><div class="s">across 1024 nodes</div></div>
-          <div class="pm-cell"><div class="k">DB load cut</div><div class="v">~95%</div><div class="s">cache-aside redirects</div></div>
-          <div class="pm-cell"><div class="k">Code size</div><div class="v">7 chars</div><div class="s">Base62 from 64-bit</div></div>
-        </div>
-        <div class="proj-desc">
-          <ul>
-            <li>Twitter Snowflake for coordination-free distributed IDs (4M IDs/ms across 1024 nodes) + Base62 to compress 64-bit IDs into 7-char codes — chosen over UUIDs to avoid B-tree index fragmentation in PostgreSQL at scale.</li>
-            <li>Redis cache-aside on the redirect path cuts DB load ~95% on high-traffic links; 302 over 301 to preserve click tracking; optional custom aliases with 409-on-conflict.</li>
-            <li>Soft-delete (isActive) preserves analytics history; rate-limiting + dynamic worker-ID leasing (etcd/ZooKeeper) documented as next steps.</li>
-          </ul>
-        </div>
+        <div class="stack-row"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">MySQL</span><span class="chip">ExecutorService</span><span class="chip">BlockingQueue</span></div>
+        <div class="proj-desc"><ul>
+          <li>Engineered a job-processing service with a worker pool using ExecutorService and BlockingQueue, asynchronous execution, and exponential-backoff retries from 500ms to 4s.</li>
+          <li>Separated durable job state in MySQL from in-memory execution ordering, enabling crash recovery by re-seeding jobs after restart.</li>
+        </ul></div>
       </div>
-
     </div>
   </div>
 </section>
@@ -370,7 +329,7 @@
     <div class="stack-grid reveal">
       <div class="stack-cat">
         <div class="cat-name">Languages &amp; fundamentals</div>
-        <div class="cat-items"><span>Java 17</span><span>Python 3</span><span>SQL</span><span>DS &amp; Algorithms</span><span>OOP + SOLID</span><span>Multithreading &amp; Concurrency</span></div>
+        <div class="cat-items"><span>Java 17 / 21</span><span>SQL</span><span>Lua</span><span>JavaScript</span><span>HTML / CSS</span><span>DSA</span><span>OOP + SOLID</span><span>System Design (LLD/HLD)</span><span>Design Patterns</span><span>Multithreading &amp; Concurrency</span><span>Collections &amp; Streams</span></div>
       </div>
       <div class="stack-cat">
         <div class="cat-name">Backend &amp; frameworks</div>
@@ -378,18 +337,18 @@
       </div>
       <div class="stack-cat">
         <div class="cat-name">Data · cache · messaging</div>
-        <div class="cat-items"><span>MySQL</span><span>PostgreSQL</span><span>Redis (Lua)</span><span>Apache Kafka</span><span>Base62 Encoding</span></div>
+        <div class="cat-items"><span>MySQL</span><span>PostgreSQL</span><span>Redis (Lua Scripting)</span><span>Apache Kafka (KRaft)</span><span>pgvector</span><span>RAG / LLM Integration</span></div>
       </div>
       <div class="stack-cat">
         <div class="cat-name">Cloud &amp; DevOps</div>
-        <div class="cat-items"><span>Docker</span><span>Kubernetes</span><span>AWS EC2</span><span>S3</span><span>RDS</span><span>EKS</span><span>IAM</span><span>GitHub Actions</span></div>
+        <div class="cat-items"><span>AWS EC2</span><span>S3</span><span>RDS</span><span>EKS</span><span>IAM</span><span>Docker Compose</span><span>Kubernetes</span><span>GraalVM Native Image</span><span>Nginx</span><span>GitHub Actions</span><span>Prometheus</span><span>Grafana</span><span>OpenTelemetry</span><span>Git</span><span>Postman</span><span>Jira</span><span>Agile / Scrum</span></div>
       </div>
     </div>
 
     <div class="badge-row reveal">
-      <div class="badge-card"><div class="bt">AWS Certified</div><div class="bs">Cloud Practitioner · DevOps · Networking · Monitoring &amp; Security</div></div>
-      <div class="badge-card"><div class="bt">500+ LeetCode</div><div class="bs">Arrays · DP · Backtracking · Recursion · Hash</div></div>
-      <div class="badge-card"><div class="bt">4 Shipped services</div><div class="bs">Dockerized · benchmarked · documented</div></div>
+      <div class="badge-card"><div class="bt">5 AWS Certifications</div><div class="bs">Cloud Practitioner · DevOps Engineering · Networking · Monitoring &amp; Security · Solutions Architecture</div></div>
+      <div class="badge-card"><div class="bt">500+ LeetCode</div><div class="bs">Solved in Java across arrays, two pointers, DP, backtracking, hash tables, and recursion</div></div>
+      <div class="badge-card"><div class="bt">Meta Hacker Cup 2026</div><div class="bs">Qualified and competed in Round 1</div></div>
     </div>
   </div>
 </section>
@@ -407,9 +366,10 @@
       <div class="exp-role">Backend Developer Intern</div>
       <div class="exp-org">Blazeclan Technologies · Pune, MH</div>
       <ul>
-        <li>Shipped 3 RESTful microservices on AWS EC2 following enterprise OOP design, contributing to a production codebase alongside senior engineers.</li>
-        <li>Configured Nginx reverse-proxy routing, Git-based CI/CD workflows, and multi-container Docker deployments.</li>
-        <li>Delivered features in Agile/Scrum sprints (Jira), with test-module ownership and code reviews.</li>
+        <li>Shipped 3 production RESTful microservices on AWS EC2 in a live enterprise codebase, applying OOP and SOLID principles under senior-engineer code review.</li>
+        <li>Owned the service-stack test module, writing and maintaining the test suite that gated merges into the shared codebase.</li>
+        <li>Set up Nginx reverse-proxy routing and multi-container Docker deployments; contributed to Git-based CI/CD.</li>
+        <li>Worked in Agile/Scrum sprints using Jira and delivered assigned features on schedule.</li>
       </ul>
     </div>
 
@@ -430,11 +390,37 @@
   </div>
 </section>
 
+
+<section id="opensource">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">04 · Open-source contribution</div>
+      <h2>Contributing beyond my own repos.</h2>
+      <p>Working in an established Apache project: debugging runtime behavior, changing serializer initialization, validating tests, and following the pull-request review process.</p>
+    </div>
+    <div class="exp-block reveal">
+      <div class="exp-tag">Apache Fory · PR #4147 · Under review</div>
+      <div class="exp-role">GraalVM Native Image deep-copy support</div>
+      <div class="exp-org">Java · GraalVM Native Image · Serialization · Git / GitHub</div>
+      <ul>
+        <li>Fixed a runtime failure in Apache Fory's Java serializer under GraalVM Native Image by moving serializer field-metadata setup from lazy runtime initialization to eager build-time initialization.</li>
+        <li>Refactored AbstractObjectSerializer and ObjectSerializer to build and propagate serialization field information during build-time initialization.</li>
+        <li>Validated the change with the project test suite; ForyCopyTest passed 10/10 tests.</li>
+        <li>Drove the contribution end-to-end through branching, debugging, testing, and the Apache pull-request workflow.</li>
+      </ul>
+      <div class="cta-row" style="margin:22px 0 0;">
+        <a class="btn primary" href="https://github.com/apache/fory/pull/4147" target="_blank" rel="noopener">View Apache PR #4147 ↗</a>
+        <a class="btn" href="https://github.com/apache/fory" target="_blank" rel="noopener">Apache Fory ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
     <div class="contact-card reveal">
-      <div class="sec-eyebrow" style="justify-content:center; display:flex;">04 · Let's build</div>
+      <div class="sec-eyebrow" style="justify-content:center; display:flex;">05 · Let's build</div>
       <h2>Let's collaborate.</h2>
       <p>Have a role, a project, or a distributed-systems problem worth whiteboarding? Please get in touch — I'd love to hear from you.</p>
       <div class="contact-links">
@@ -450,7 +436,7 @@
 </section>
 
 <footer class="wrap">
-  <div class="mono">© 2026 Jahnvi Chaudhary · Built with intent.</div>
+  <div class="mono">© 2026 Jahnvi Chaudhary · Java Backend Engineer</div>
   <div class="foot-links">
     <a href="https://github.com/jahnvichaudhary" target="_blank" rel="noopener">github</a>
     <a href="https://www.linkedin.com/in/jahnvi-chaudhary-756152212" target="_blank" rel="noopener">linkedin</a>
@@ -486,14 +472,14 @@
   track.innerHTML = doubled.map(t=>'<span>'+t+'</span>').join('');
 
   const jsonData = [
-    ['role','"Backend SDE"'],
-    ['focus','"Distributed Systems"'],
-    ['stack','"Java · Spring · Kafka · Redis"'],
-    ['education','"MCA — Cloud & DS"'],
-    ['leetcode','500'],
-    ['aws_certs','4'],
-    ['target','"Microsoft SDE"'],
-    ['status','"shipping"']
+    ['role','"Software Development Engineer — Fresher"'],
+    ['focus','"Java Backend · Distributed Systems"'],
+    ['stack','"Spring Boot · Kafka · Redis · AWS"'],
+    ['education','"MCA — Cloud & Distributed Systems"'],
+    ['leetcode','500+'],
+    ['aws_certifications','5'],
+    ['open_source','"Apache Fory · PR #4147"'],
+    ['status','"building and contributing"']
   ];
   const jsonBody = document.getElementById('jsonBody');
   let jsonHtml = '<div class="json-line"><span class="jp">{</span></div>';
