@@ -297,6 +297,20 @@
   .profile-status{display:inline-block;width:8px;height:8px;border-radius:50%;background:#12a17f;margin-right:7px}
   @media(max-width:760px){.hero-profile{margin-bottom:24px}.profile-photo{width:96px;height:96px;border-radius:22px}}
 
+
+  .hero-intro-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:52px}
+  .hero-copy{min-width:0}
+  .hero-copy h1{max-width:720px}
+  .hero-copy .lede{max-width:620px}
+  .hero-copy .cta-row{margin-bottom:0}
+  .hero-photo-wrap{justify-self:end;width:min(100%,420px);position:relative}
+  .hero-photo{display:block;width:100%;height:clamp(340px,39vw,470px);object-fit:cover;object-position:center 28%;border-radius:24px;border:1px solid rgba(255,255,255,.13);box-shadow:0 24px 70px rgba(0,0,0,.32);visibility:visible;opacity:1}
+  .hero-photo-label{display:flex;align-items:center;gap:7px;position:absolute;left:16px;right:16px;bottom:16px;padding:12px 15px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(13,14,18,.78);backdrop-filter:blur(12px);font-size:13px;font-weight:700;color:#fff}
+  .hero-photo-label span:last-child{font-weight:400;color:#c2c5d0}
+  .hero-photo-label .profile-status{flex:0 0 8px}
+  @media(max-width:880px){.hero-intro-grid{grid-template-columns:1fr;gap:30px}.hero-photo-wrap{justify-self:start;width:min(100%,440px)}.hero-photo{height:420px}}
+  @media(max-width:520px){.hero-photo-wrap{width:100%}.hero-photo{height:390px;border-radius:18px}.hero-intro-grid{margin-bottom:36px}}
+
 </style>
 </head>
 <body>
@@ -320,6 +334,8 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap">
+    <div class="hero-intro-grid">
+      <div class="hero-copy">
     <div class="tag-row">
       <span class="tag-pill live"><span class="dot"></span>Open to SDE roles</span>
       <span class="tag-pill">Delhi, IN</span>
@@ -332,10 +348,12 @@
       <a class="btn" href="https://github.com/jahnvichaudhary" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://leetcode.com/u/Jahnvi_Chaudhary" target="_blank" rel="noopener">LeetCode · 500+</a>
     </div>
-
-    <div class="hero-profile">
-      <img src="https://raw.githubusercontent.com/jahnvichaudhary/jahnvichaudhary.github.io/main/assets/jahnvi-profile.webp" alt="Jahnvi Chaudhary" class="profile-photo" width="118" height="118" style="display:block;flex:0 0 118px;visibility:visible;opacity:1;">
-      <div class="profile-caption"><span class="profile-status"></span>Jahnvi Chaudhary <span>· Software Engineer</span></div>
+    </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img src="https://raw.githubusercontent.com/jahnvichaudhary/jahnvichaudhary.github.io/main/assets/jahnvi-profile.webp" alt="Jahnvi Chaudhary, Software Engineer" class="hero-photo" width="420" height="460">
+        <div class="hero-photo-label"><span class="profile-status"></span>Jahnvi Chaudhary <span>· Software Engineer</span></div>
+      </div>
     </div>
     <div class="hero-grid">
       <div class="json-panel">
