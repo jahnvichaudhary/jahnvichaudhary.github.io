@@ -289,6 +289,14 @@
   }
   @media(max-width:420px){.stat-strip{grid-template-columns:1fr}.stat-cell{flex-direction:row;align-items:center;justify-content:space-between}.hero{padding-top:125px}.wrap{padding:0 19px}}
 
+
+  .hero-profile{display:flex;align-items:center;gap:18px;margin:2px 0 30px}
+  .profile-photo{width:118px;height:118px;object-fit:cover;object-position:center 30%;border-radius:26px;border:4px solid #fff;box-shadow:0 10px 28px rgba(18,45,83,.16)}
+  .profile-caption{font-size:13px;font-weight:750;color:#203653}
+  .profile-caption span:last-child{font-weight:500;color:#74839a}
+  .profile-status{display:inline-block;width:8px;height:8px;border-radius:50%;background:#12a17f;margin-right:7px}
+  @media(max-width:760px){.hero-profile{margin-bottom:24px}.profile-photo{width:96px;height:96px;border-radius:22px}}
+
 </style>
 </head>
 <body>
@@ -325,6 +333,10 @@
       <a class="btn" href="https://leetcode.com/u/Jahnvi_Chaudhary" target="_blank" rel="noopener">LeetCode · 500+</a>
     </div>
 
+    <div class="hero-profile">
+      <img src="assets/jahnvi-profile.webp" alt="Jahnvi Chaudhary" class="profile-photo">
+      <div class="profile-caption"><span class="profile-status"></span>Jahnvi Chaudhary <span>· Software Engineer</span></div>
+    </div>
     <div class="hero-grid">
       <div class="json-panel">
         <div class="file-tab"><span class="dots"><span></span><span></span><span></span></span>~/whoami.json</div>
